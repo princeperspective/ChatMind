@@ -70,10 +70,15 @@ def chat():
         
         # Add conversation history (limit to last 20 messages to avoid token limits)
         for msg in conversation_history[-20:]:
-            if msg['role'] in ['user', 'assistant']:
+            if msg['role'] == 'user':
                 messages.append({
-                    "role": msg['role'],
-                    "content": msg['content']
+                    "role": "user",
+                    "content": str(msg['content'])
+                })
+            elif msg['role'] == 'assistant':
+                messages.append({
+                    "role": "assistant", 
+                    "content": str(msg['content'])
                 })
         
         # Get AI response from OpenAI
